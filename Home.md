@@ -36,18 +36,18 @@ git rest --hard ##commitid
 git revert #commit
 ```
 
-#### 撤销一个分支近两次的提交
+#### 撤销一个master分支上倒数第二次的提交
 ```
 git revert master~2
 ```
 
-#### 撤销前五次到前三次的提交
+#### 撤销master分支上倒数第五次和倒数第三次的提交
 ```
 git revert master~5 master~3 
 ```
-意思就是说你提交了1，2，3，4，5，6，7，执行了这个命令之后3，4，5就被撤销了
+意思就是说你提交了1，2，3，4，5，6，7，执行了这个命令之后3， 5就被撤销了，就只剩下1，2，4，6，7
 
-> 很多情况下git revert 会造成conflict，除非你revert的提交是一个之后从那次提交之后就没有任何人在上面修改并提交。revert会自动产生产生一commit
+> 很多情况下git revert 会造成conflict，除非你revert的提交是一个之后从那次提交之后就没有任何人在上面修改并提交。revert会自动产生产生一commit，但是你也可以通过添加 -n的命令来组织默认提交的行为
 
 
 ## rebase 真是不太懂
