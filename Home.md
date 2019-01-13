@@ -94,7 +94,9 @@ git merge --squash 这个会把需要的merge的分支从创建分支起到merge
 第三种是
 git rebase -i HEAD~2
 这个稍微麻烦一点
+
 ![rebase comment](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/6.png?raw=true)
+
 将pick改成squash，第二个，或者说第一个之后的commit都会合入第一个commit
 然后保存vim，然后会提示你填写新的提交信息，这样就将多次提交合并成一次了
 
