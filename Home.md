@@ -54,7 +54,9 @@ git revert master~5 master~3
 经过学习之后，对于rebase终于有了一点了解，rebase，中文艺名是变基，额，不要在意细节，反正我是钢筋一样的男人，举个例子
 
 我们先创建一个原始的master分支，在上面添加一个index.js，然后commit，然后基于这个提交创建一个新的分支dev1`git checkout -b dev1`,这个时候，两者的基线是一样的，于是我为了显示效果，在master上直接添加并且提交了一个2nd.js,乖的小朋友千万不要在master上直接编写哦，然后在dev1上也创建一个新的js文件，3rd.js，然后提交;接下来我们来看一下效果：
+
 ![gitmasterinit](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/1.png?raw=true)
+
 从此，否则master和dev1两个分支的基线就不会一致了。
 接下来，我们再需要把dev1合并到master上去，很简单，通过`merge`命令
 ```
@@ -62,15 +64,18 @@ git checkout master
 git merge dev1
 ```
 再来让我们看下结果
+
 ![merge dev](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/2.png?raw=true)
-可以很清楚的看到，这个merge操作在master上产生了一个新的节点，叫"Merge branch dev1"，而不是原本的"add 3rd.js"，同时也可以看到，这个merge的动作是有master执行的，如果你在merge之前不先和master节点进行merge一边的话，这一次的merge很有可能产生一次conflict，当然这个不是重点。
-再让我我们看看在dev1上面rebase后，在合并到master上面会发生什么
+
+可以很清楚的看到，这个merge操作在master上产生了一个新的节点，叫"Merge branch dev1"，而不是原本的"add 3rd.js"，再让我我们看看在dev1上面rebase后，在合并到master上面会发生什么
+
 ![rebase master](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/3.png?raw=true)
+
 神奇的事情发生了master和dev两条分支的提交记录变成一条，并没有其他分支强行插入的迹象，红色分支，显然，这让提交的先后顺序变得更加可读，pull和merge显然达不到这样的效果, 然后也没有产生额外的commit，只是把master中"add 2nd.js"的那次提交获取过来，两者基线保持一致
 
 ![rebase comment](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/4.png?raw=true)
 
-然后我们再看看master合并dev1，会产生什么养的效果
+然后我们再看看master合并dev1，会产生什么样的效果
 首先checkout到master，我们查看以下我们的文件有没有多一个3rd.js，和原来一样还是只有index.js，2nd.js，接下来我们来merge dev1，
 
 ![rebase comment](https://github.com/SeedHuang/myscreenshot/blob/master/gitlearning/5.png?raw=true)
@@ -84,7 +89,7 @@ git merge dev1
 有时候我们会发现我们提交的时候需要有很多开发时的提交信息，这样让开发的过程影响整体的feature轨迹的查看
 有三种方法可以解决这个额问题，
 git commit --amend -am "commit msg"
-git merge --squash 
+git merge --squash 这个会把需要的merge的分支从创建分支起到merge时的消息用一个新的commit信息代替。
 
 第三种是
 git rebase -i HEAD~2
